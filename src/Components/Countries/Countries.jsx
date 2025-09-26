@@ -1,9 +1,42 @@
-import React from 'react';
+import React, { use, useState } from 'react';
+import Country from '../Country/Country';
+import './Countries.css'
 
-const Countries = () => {
+const Countries = ({countriesPromise}) => {
+    const [visitedContries, setVisitedContries] = useState([])
+
+    const handleVisitedContries = (country) => {
+        // console.log('clicked', country);
+        const newVisitedCountry = [...visitedContries,country];
+        setVisitedContries(newVisitedCountry);
+    }
+
+
+
+    const countriesData = use(countriesPromise);
+    const countries = countriesData.countries;
+    // console.log(countries);
+
     return (
-        <div>
-            
+        <div >
+            <h1>All the countries : {countries.length}</h1>
+            <h4>Total visited Countries : {visitedContries.length}</h4>
+            <ol>
+                {
+                    visitedContries.map(country => 
+                    <li key = {country.cca3.cca3}>{country.name.common}</li>
+                )
+                }
+            </ol>
+            <div id='countries'>
+                {
+                countries.map(country => <Country 
+                    country ={country} 
+                    key = {country.cca3.cca3} 
+                    handleVisitedContries = {handleVisitedContries}
+                ></Country>)
+            }
+            </div>
         </div>
     );
 };
