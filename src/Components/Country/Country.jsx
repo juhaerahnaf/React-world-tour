@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './Country.css';
-const Country = ({country, handleVisitedContries}) => {
+const Country = ({country, handleVisitedContries, handleClickedFlags}) => {
     // console.log(handleVisitedContries);
     // console.log(country.name.common);
     const [visited, setVisited] = useState(false)
@@ -34,6 +34,7 @@ const Country = ({country, handleVisitedContries}) => {
                     visited ? 'visited' : 'not visited'
                 }
             </button>
+            <button onClick={() =>{handleClickedFlags(country.name.official)}}>Wanna visit this country</button>
         </div>
     );
 };

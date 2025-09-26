@@ -9,7 +9,7 @@ function App() {
 
   return (
     <>
-      <Suspense fallback = {<p>juhaer on the go...........</p>}>
+      <Suspense fallback = {<p className='text-center'>Juhaer on the go..........✨</p>}>
         <Countries countriesPromise = {countriesPromise}></Countries>
       </Suspense>
     </>

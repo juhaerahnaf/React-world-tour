@@ -3,3 +3,10 @@
   margin: 0 auto;
   padding: 2rem;
 }
+.text-center{
+  font-size: 30px;
+  text-align: center;
+  margin-top: 300px;
+  font-weight: 700;
+
+}

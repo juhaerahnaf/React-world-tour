@@ -4,11 +4,16 @@ import './Countries.css'
 
 const Countries = ({countriesPromise}) => {
     const [visitedContries, setVisitedContries] = useState([])
+    const [visitedFlags, setvisitedFlags] = useState([])
 
     const handleVisitedContries = (country) => {
         // console.log('clicked', country);
         const newVisitedCountry = [...visitedContries,country];
         setVisitedContries(newVisitedCountry);
+    }
+
+    const handleClickedFlags = (country) =>{
+        console.log('wanna visit these countries : ',country);
     }
 
 
@@ -34,6 +39,7 @@ const Countries = ({countriesPromise}) => {
                     country ={country} 
                     key = {country.cca3.cca3} 
                     handleVisitedContries = {handleVisitedContries}
+                    handleClickedFlags = {handleClickedFlags}
                 ></Country>)
             }
             </div>
